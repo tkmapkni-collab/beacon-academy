@@ -3,11 +3,11 @@
   Replace the sample values below before publishing.
 */
 const ACADEMY_CONFIG = {
-  registrationUrl: "https://forms.gle/REPLACE_WITH_YOUR_REGISTRATION_FORM",
-  whatsappNumber: "919876543210", // Country code + number, digits only
-  displayPhoneNumber: "+91 98765 43210",
+  registrationUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdcIT-O89oAlgp_BrRhWCYSEdZw1rWD5mKOmlpKGf_RXkwcqQ/viewform?usp=publish-editor",
+  whatsappNumber: "+91 9656331972", // Country code + number, digits only
+  displayPhoneNumber: "+91 7511188313",
   whatsappMessage: "Hello Beacon Academy, I would like to know more about the Research Orientation course.",
-  contactEmail: "admissions@example.com",
+  contactEmail: "",
   courseFee: "₹299"
 };
 
