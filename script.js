@@ -4,27 +4,26 @@
 */
 const ACADEMY_CONFIG = {
   registrationUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdcIT-O89oAlgp_BrRhWCYSEdZw1rWD5mKOmlpKGf_RXkwcqQ/viewform?usp=publish-editor",
-  whatsappNumber: "+91 9656331972", // Country code + number, digits only
+  whatsappNumber: "+91 7511188313", // Country code + number, digits only
   displayPhoneNumber: "+91 7511188313",
   whatsappMessage: "Hello Beacon Academy, I would like to know more about the Research Orientation course.",
   contactEmail: "hafizrabi10@gmail.com",
   courseFee: "₹299"
 };
 
-document.addEventListener("DOMContentLoaded", () => {
-  // Update registration buttons. Until a real form URL is added, buttons go to Contact.
-  document.querySelectorAll(".js-register").forEach((link) => {
-    link.href = ACADEMY_CONFIG.https://docs.google.com/forms/d/e/1FAIpQLSdcIT-O89oAlgp_BrRhWCYSEdZw1rWD5mKOmlpKGf_RXkwcqQ/viewform?usp=publish-editor.includes("REPLACE_WITH")
-      ? "#contact"
-      : ACADEMY_CONFIG.https://docs.google.com/forms/d/e/1FAIpQLSdcIT-O89oAlgp_BrRhWCYSEdZw1rWD5mKOmlpKGf_RXkwcqQ/viewform?usp=publish-editor;
-    if (!link.href.endsWith("#contact")) {
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    }
-  });
+document.querySelectorAll(".js-register").forEach((link) => {
+  link.href = ACADEMY_CONFIG.registrationUrl.includes("REPLACE_WITH")
+    ? "#contact"
+    : ACADEMY_CONFIG.registrationUrl;
+
+  if (!link.href.endsWith("#contact")) {
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+});
 
   // Update WhatsApp and contact details.
-  const cleanNumber = ACADEMY_CONFIG.7511188313.replace(/\D/g, "");
+  const cleanNumber = ACADEMY_CONFIG.whatsappNumber.replace(/\D/g, "");
   const whatsappUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(ACADEMY_CONFIG.whatsappMessage)}`;
   document.querySelectorAll(".js-whatsapp").forEach((link) => {
     link.href = whatsappUrl;
