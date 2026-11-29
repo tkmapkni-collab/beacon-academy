@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".js-register").forEach((link) => {
     link.href = ACADEMY_CONFIG.https://docs.google.com/forms/d/e/1FAIpQLSdcIT-O89oAlgp_BrRhWCYSEdZw1rWD5mKOmlpKGf_RXkwcqQ/viewform?usp=publish-editor.includes("REPLACE_WITH")
       ? "#contact"
-      : ACADEMY_CONFIG.registrationUrl;
+      : ACADEMY_CONFIG.https://docs.google.com/forms/d/e/1FAIpQLSdcIT-O89oAlgp_BrRhWCYSEdZw1rWD5mKOmlpKGf_RXkwcqQ/viewform?usp=publish-editor;
     if (!link.href.endsWith("#contact")) {
       link.target = "_blank";
       link.rel = "noopener noreferrer";
