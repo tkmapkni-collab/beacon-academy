@@ -7,14 +7,14 @@ const ACADEMY_CONFIG = {
   whatsappNumber: "+91 9656331972", // Country code + number, digits only
   displayPhoneNumber: "+91 7511188313",
   whatsappMessage: "Hello Beacon Academy, I would like to know more about the Research Orientation course.",
-  contactEmail: "",
+  contactEmail: "hafizrabi10@gmail.com",
   courseFee: "₹299"
 };
 
 document.addEventListener("DOMContentLoaded", () => {
   // Update registration buttons. Until a real form URL is added, buttons go to Contact.
   document.querySelectorAll(".js-register").forEach((link) => {
-    link.href = ACADEMY_CONFIG.registrationUrl.includes("REPLACE_WITH")
+    link.href = ACADEMY_CONFIG.https://docs.google.com/forms/d/e/1FAIpQLSdcIT-O89oAlgp_BrRhWCYSEdZw1rWD5mKOmlpKGf_RXkwcqQ/viewform?usp=publish-editor.includes("REPLACE_WITH")
       ? "#contact"
       : ACADEMY_CONFIG.registrationUrl;
     if (!link.href.endsWith("#contact")) {
@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Update WhatsApp and contact details.
-  const cleanNumber = ACADEMY_CONFIG.whatsappNumber.replace(/\D/g, "");
+  const cleanNumber = ACADEMY_CONFIG.7511188313.replace(/\D/g, "");
   const whatsappUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(ACADEMY_CONFIG.whatsappMessage)}`;
   document.querySelectorAll(".js-whatsapp").forEach((link) => {
     link.href = whatsappUrl;
