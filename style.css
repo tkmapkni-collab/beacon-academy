@@ -5,3 +5,11 @@
 @media(max-width:760px){html{scroll-padding-top:85px}.section-wrap{width:calc(100% - 36px)}.site-header{padding:12px 18px}.brand-mark{width:38px;height:38px;font-size:25px}.menu-toggle{display:grid;gap:5px;background:transparent;border:1px solid var(--line);border-radius:7px;padding:11px;cursor:pointer}.menu-toggle span{width:20px;height:2px;background:var(--ink);transition:transform .25s,opacity .25s}.menu-toggle[aria-expanded=true] span:first-child{transform:translateY(7px) rotate(45deg)}.menu-toggle[aria-expanded=true] span:nth-child(2){opacity:0}.menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-7px) rotate(-45deg)}.primary-nav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:12px 18px 20px;background:#161819;border-bottom:1px solid var(--line)}.primary-nav.is-open,.site-header:not(.js-ready) .primary-nav{display:flex}.site-header:not(.js-ready){position:relative;margin-bottom:245px}.nav-link{padding:12px 0;border-bottom:1px solid var(--line)}.nav-cta{margin-top:14px}.hero,.intro-grid,.section-heading,.register-inner{grid-template-columns:1fr}.hero{padding-top:48px;gap:32px}.hero h1{font-size:clamp(43px,10.4vw,76px)}.hero-art{min-height:365px}.hero-bottom{font-size:8px;letter-spacing:.06em}.intro-section,.course-section,.curriculum-section,.register-section{padding-block:64px}.section-heading{gap:20px;margin-bottom:28px}.feature-row{grid-template-columns:1fr}.feature{min-height:0}.feature-icon{margin-bottom:20px}.lesson{grid-template-columns:42px minmax(0,1fr);gap:12px;padding:24px 0}.lesson:hover{padding-inline:4px}.lesson-number{font-size:25px}.lesson-tag{grid-column:2;justify-self:start}.footer-main{grid-template-columns:1fr 1fr;gap:25px}.footer-brand{grid-column:1/-1}.price-card{padding:24px}.hero-actions{gap:18px}}
 @media(max-width:370px){.footer-main{grid-template-columns:1fr}.art-card{padding:20px}.hero-art{min-height:330px}.footer-bottom{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.art-card{transform:rotate(-5deg)}}
+html {
+  scroll-behavior: smooth;
+}
+
+.footer-bottom a {
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
