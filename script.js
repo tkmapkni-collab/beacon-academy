@@ -81,3 +81,16 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
   else init();
 })();
+// Fix Back to Top button
+document.querySelectorAll('a[href="#top"]').forEach(link => {
+  link.addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth"
+    });
+  }, true);
+});
