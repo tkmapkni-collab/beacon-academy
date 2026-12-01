@@ -3,7 +3,7 @@ html {
 }
 
 #curriculum {
-    scroll-margin-top: 80px;
+    scroll-margin-top: 55px;
 }/*
   BEACON ACADEMY — EDIT YOUR DETAILS HERE
 */
