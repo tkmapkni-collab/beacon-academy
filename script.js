@@ -1,129 +1,83 @@
-html {
-    scroll-behavior: smooth;
-}
-
-#curriculum {
-    scroll-margin-top: 55px;
-}/*
-  BEACON ACADEMY — EDIT YOUR DETAILS HERE
-*/
-
-const ACADEMY_CONFIG = {
-  registrationUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdcIT-O89oAlgp_BrRhWCYSEdZw1rWD5mKOmlpKGf_RXkwcqQ/viewform",
-  whatsappNumber: "917511188313",
-  displayPhoneNumber: "+91 7511188313",
-  whatsappMessage: "Hello Beacon Academy, I would like to know more about the Research Orientation course.",
-  contactEmail: "hafizrabi10@gmail.com",
-  courseFee: "₹299"
-};
-
-document.addEventListener("DOMContentLoaded", () => {
-
-  // Registration buttons
-  document.querySelectorAll(".js-register").forEach((link) => {
-    link.href = ACADEMY_CONFIG.registrationUrl.includes("REPLACE_WITH")
-      ? "#contact"
-      : ACADEMY_CONFIG.registrationUrl;
-
-    if (!link.href.endsWith("#contact")) {
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    }
-  });
-
-  // WhatsApp
-  const cleanNumber = ACADEMY_CONFIG.whatsappNumber.replace(/\D/g, "");
-
-  const whatsappUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(ACADEMY_CONFIG.whatsappMessage)}`;
-
-  document.querySelectorAll(".js-whatsapp").forEach((link) => {
-    link.href = whatsappUrl;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-  });
-
-  // Phone number
-  document.querySelectorAll(".js-phone").forEach((link) => {
-    link.textContent = ACADEMY_CONFIG.displayPhoneNumber;
-    link.href = `tel:+${cleanNumber}`;
-  });
-
-  // Email address
-  document.querySelectorAll(".js-email").forEach((link) => {
-    link.textContent = ACADEMY_CONFIG.contactEmail;
-    link.href = `mailto:${ACADEMY_CONFIG.contactEmail}`;
-  });
-
-  // Course fee
-  document.querySelectorAll(".js-course-fee").forEach((item) => {
-    item.textContent = ACADEMY_CONFIG.courseFee;
-  });
-
-  // Mobile navigation
-  const toggle = document.getElementById("menu-toggle");
-  const nav = document.getElementById("primary-navigation");
-
-  if (toggle && nav) {
-
-    const closeMenu = () => {
-      nav.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Open navigation");
+'use strict';
+// Beacon Academy: existing content and navigation, with lightweight visual enhancements.
+(() => {
+  function init() {
+    const header = document.querySelector('.site-header');
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('primary-navigation');
+    const year = document.getElementById('current-year');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (year) year.textContent = new Date().getFullYear();
+    // Keep the original HTML destinations intact, including the Google Form.
+    const closeMenu = (restoreFocus = false) => {
+      if (!toggle || !nav) return;
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation');
+      if (restoreFocus) toggle.focus();
     };
-
-    toggle.addEventListener("click", () => {
-      const isOpen = nav.classList.toggle("open");
-
-      toggle.setAttribute("aria-expanded", String(isOpen));
-
-      toggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation" : "Open navigation"
-      );
-    });
-
-    nav.querySelectorAll("a").forEach((link) =>
-      link.addEventListener("click", closeMenu)
-    );
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeMenu();
-    });
-  }
-
-  // Automatic copyright year
-  const year = document.getElementById("current-year");
-
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
-
-  // Active navigation while scrolling
-  const sections = [...document.querySelectorAll("main section[id]")];
-  const navLinks = [...document.querySelectorAll(".nav-link")];
-
-  if ("IntersectionObserver" in window && sections.length && navLinks.length) {
-
-    const observer = new IntersectionObserver((entries) => {
-
-      entries.forEach((entry) => {
-
-        if (entry.isIntersecting) {
-
-          navLinks.forEach((link) => {
-            link.classList.toggle(
-              "active",
-              link.getAttribute("href") === `#${entry.target.id}`
-            );
-          });
-
-        }
-
+    if (header && toggle && nav) {
+      header.classList.add('js-ready');
+      toggle.addEventListener('click', () => {
+        if (toggle.getAttribute('aria-expanded') === 'true') return closeMenu();
+        nav.classList.add('is-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'Close navigation');
       });
-
-    }, { rootMargin: "-35% 0px -55% 0px" });
-
-    sections.forEach((section) => observer.observe(section));
+      nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeMenu()));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') closeMenu(true);
+      });
+      document.addEventListener('pointerdown', e => {
+        if (!header.contains(e.target)) closeMenu();
+      });
+      window.matchMedia('(min-width: 761px)').addEventListener('change', () => closeMenu());
+    }
+    const links = [...document.querySelectorAll('.nav-link[href^="#"]')];
+    const sections = links.map(link => ({link, section: document.getElementById(link.hash.slice(1))})).filter(item => item.section);
+    let queued = false;
+    function updateScroll() {
+      queued = false;
+      if (header) header.classList.toggle('scrolled', window.scrollY > 35);
+      const marker = (header?.offsetHeight || 70) + 110;
+      let active = sections[0];
+      for (const item of sections) if (item.section.getBoundingClientRect().top <= marker) active = item;
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) active = sections[sections.length - 1];
+      links.forEach(link => {
+        const selected = link === active?.link;
+        link.classList.toggle('active', selected);
+        if (selected) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', () => {
+      if (!queued) { queued = true; requestAnimationFrame(updateScroll); }
+    }, {passive: true});
+    window.addEventListener('resize', updateScroll, {passive: true});
+    updateScroll();
+    if ('IntersectionObserver' in window && !reduced.matches) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('reveal');
+          observer.unobserve(entry.target);
+        });
+      }, {threshold: 0.12});
+      document.querySelectorAll('.hero-content,.hero-art,.intro-grid,.section-heading,.feature,.lesson,.register-inner').forEach(el => observer.observe(el));
+    }
+    const art = document.querySelector('.hero-art');
+    if (art && window.matchMedia('(pointer: fine)').matches) {
+      art.addEventListener('pointermove', e => {
+        if (reduced.matches) return;
+        const rect = art.getBoundingClientRect();
+        art.style.setProperty('--ry', `${((e.clientX - rect.left) / rect.width - .5) * 12}deg`);
+        art.style.setProperty('--rx', `${-((e.clientY - rect.top) / rect.height - .5) * 12}deg`);
+      }, {passive:true});
+      art.addEventListener('pointerleave', () => {
+        art.style.removeProperty('--rx'); art.style.removeProperty('--ry');
+      });
+    }
   }
-
-});
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
+  else init();
+})();
