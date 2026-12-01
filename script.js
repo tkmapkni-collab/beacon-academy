@@ -1,4 +1,10 @@
-/*
+html {
+    scroll-behavior: smooth;
+}
+
+#curriculum {
+    scroll-margin-top: 100px;
+}/*
   BEACON ACADEMY — EDIT YOUR DETAILS HERE
 */
 
